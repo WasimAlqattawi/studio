@@ -1,0 +1,146 @@
+:root {
+    --bg-color-1: #00c1b5;
+    --bg-color-2: #ff651a;
+    --bg-color-3: #ffbe00;
+    --bg-color-4: #e30512;
+    --bg-color-5: #1d3fbb;
+
+    --white: #ffffff;
+    --text-color: #252b36;
+
+    --border: #e5e7eb;
+    --shadow: 0 0 60px 60px rgba(0, 0, 0, 0.08);
+
+    --radius: 20px;
+    --transition: .3s ease;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-snap-type: y mandatory;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    color: var(--text-color);
+    line-height: 1.5;
+
+}
+
+.panel-1 {
+background: linear-gradient(1deg, var(--bg-color-1), #008f86);}
+
+.panel-2 {
+background: linear-gradient(135deg, var(--bg-color-2), #008f86);}
+
+.panel-3 {
+background: linear-gradient(135deg, var(--bg-color-3), #008f86);}
+
+.panel-4 {
+background: linear-gradient(135deg, var(--bg-color-4), #008f86);}
+
+.panel-5 {
+background: linear-gradient(135deg, var(--bg-color-5), #008f86);}
+
+.panel-1,
+.panel-2,
+.panel-3,
+.panel-4,
+.panel-5 {
+    width: 100%;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    scroll-snap-align: start;
+    
+}
+
+img {
+    width: 450px;
+    display: flex;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    transition: var(--transition);
+    object-fit: cover;
+
+}
+
+
+img:hover {
+    transform: scale(1.05);
+
+}
+
+p {
+    font-size: 1.5rem;
+    font-weight: 500;
+    color: var(--white);
+    text-align: center;
+    max-width: 600px;
+}
+
+h1 {
+    font-size: 3rem;
+    font-weight: 700;
+    z-index: 1;
+    position: fixed;
+}
+
+aside {
+    position: fixed;
+    bottom: 0;
+    right: 3rem;
+    transform: translateY(-50%);
+    z-index: 10;
+}
+
+aside nav {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+aside nav a {
+     width: 15px;
+    height: 15px;
+    border-radius: 50%;
+    background-color: var(--border);
+    transition: var(--transition);
+    position: relative;
+    display: block;
+    text-decoration: none;
+}
+
+
+aside nav a span {
+    position: absolute;
+    right: 25px;
+    top: 50%;
+    transform: translateY(-50%);
+    white-space: nowrap;
+    opacity: 0;
+    visibility: hidden;
+    transition: var(--transition);
+    background: var(--text-color);
+    color: var(--white);
+    padding: 4px 10px;
+    border-radius: 6px;
+    font-size: 0.85rem;
+
+}
+
+aside nav a:hover span,
+aside nav a.active span {
+    opacity: 1;
+    visibility: visible;
+}
